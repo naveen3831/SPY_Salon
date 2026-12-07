@@ -73,8 +73,21 @@ const compressAndUploadImage = async (fileBuffer, folder = 'services', uploadedB
         uploadStream.end(compressedBuffer);
       });
 
+      const dbRecord = await UploadedImage.create({
+        imageId: result.public_id,
+        cloudinaryUrl: result.secure_url,
+        folder,
+        mimeType: 'image/webp',
+        data: compressedBuffer,
+        width: result.width || info.width || 0,
+        height: result.height || info.height || 0,
+        bytes: result.bytes || compressedBuffer.length,
+        uploadedBy
+      });
+
       return {
         url: result.secure_url,
+        dbUrl: `/api/v1/upload/file/${dbRecord.imageId}`,
         publicId: result.public_id,
         width: result.width || info.width || 0,
         height: result.height || info.height || 0,

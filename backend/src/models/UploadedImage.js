@@ -7,6 +7,10 @@ const uploadedImageSchema = new mongoose.Schema({
     unique: true,
     index: true
   },
+  cloudinaryUrl: {
+    type: String,
+    default: null
+  },
   folder: {
     type: String,
     enum: ['services', 'gallery', 'profiles', 'branches', 'spy_salon'],
