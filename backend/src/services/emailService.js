@@ -26,7 +26,7 @@ const getTransporter = () => {
  */
 const sendEmployeeCredentialsEmail = async ({ email, name, username, tempPassword, empCode }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Admin" <beerayona143@gmail.com>';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Admin" <naveenkumar970100@gmail.com>';
   const loginUrl = process.env.FRONTEND_URL || 'http://localhost:3000/login';
 
   const html = `
@@ -102,7 +102,7 @@ const sendEmployeeCredentialsEmail = async ({ email, name, username, tempPasswor
  */
 const sendPasswordResetOtpEmail = async ({ email, name, otp }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Security" <beerayona143@gmail.com>';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Security" <naveenkumar970100@gmail.com>';
 
   const html = `
     <!DOCTYPE html>
@@ -168,7 +168,7 @@ const sendPasswordResetOtpEmail = async ({ email, name, otp }) => {
  */
 const sendCustomerEnquiryConfirmation = async ({ email, name, enquiryId, message }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Concierge" <beerayona143@gmail.com>';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Concierge" <naveenkumar970100@gmail.com>';
 
   const html = `
     <!DOCTYPE html>
@@ -235,8 +235,8 @@ const sendCustomerEnquiryConfirmation = async ({ email, name, enquiryId, message
  */
 const sendAdminEnquiryNotification = async ({ name, email, phone, message, enquiryId, createdAt }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Alert" <beerayona143@gmail.com>';
-  const adminEmail = process.env.ADMIN_ALERT_EMAIL || process.env.SMTP_USER || 'beerayona143@gmail.com';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Alert" <naveenkumar970100@gmail.com>';
+  const adminEmail = process.env.ADMIN_ALERT_EMAIL || process.env.SMTP_USER || 'naveenkumar970100@gmail.com';
 
   const html = `
     <!DOCTYPE html>
@@ -299,7 +299,7 @@ const sendAdminEnquiryNotification = async ({ name, email, phone, message, enqui
  */
 const sendEnquiryResolutionEmail = async ({ email, name, enquiryId, status, adminNotes, message }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Support" <beerayona143@gmail.com>';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Support" <naveenkumar970100@gmail.com>';
 
   const html = `
     <!DOCTYPE html>
@@ -381,7 +381,7 @@ const sendGuestWelcomeCredentialsEmail = async ({
   appointmentTime
 }) => {
   const transporter = getTransporter();
-  const from = process.env.EMAIL_FROM || '"SPY Salon Guest Desk" <beerayona143@gmail.com>';
+  const from = process.env.EMAIL_FROM || '"SPY Salon Guest Desk" <naveenkumar970100@gmail.com>';
   const loginUrl = process.env.FRONTEND_URL || 'http://localhost:3000/login';
 
   const html = `
