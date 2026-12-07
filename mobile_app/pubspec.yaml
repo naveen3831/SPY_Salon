@@ -1,7 +1,7 @@
 name: spy_salon_mobile
 description: "Spy_Salon - Mobile Application built with Flutter for iOS & Android"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
