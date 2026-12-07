@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/api_service.dart';
@@ -329,7 +330,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         if (!widget.isFromDashboard) ...[
                           const SizedBox(height: 24),
 
-                          // --- SECTION 4: SYSTEM & SERVER CONFIGURATION ---
+                          // --- SECTION 4: SYSTEM & SERVER CONFIGURATION (debug builds only) ---
+                          if (!kReleaseMode) ...[
                           _buildSectionHeader(context, 'SYSTEM & API CONFIGURATION'),
                           const SizedBox(height: 12),
                           _buildSettingCard(
@@ -346,6 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
 
                           const SizedBox(height: 24),
+                          ],
 
                           // --- SECTION 5: NOTIFICATIONS & ALERTS ---
                           _buildSectionHeader(context, 'NOTIFICATIONS & ALERTS'),

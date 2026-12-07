@@ -14,6 +14,7 @@ class ApiConfig {
 
   /// Default base URL resolving local server on desktop/web and production HTTPS backend on mobile devices
   static String get defaultBaseUrl {
+    if (kReleaseMode) return productionUrl;
     if (kIsWeb ||
         defaultTargetPlatform == TargetPlatform.windows ||
         defaultTargetPlatform == TargetPlatform.macOS ||
@@ -71,6 +72,11 @@ class ApiConfig {
 
   /// Loads saved custom base URL from SharedPreferences
   static Future<void> loadSavedBaseUrl() async {
+    // Release builds always use the production backend; ignore saved overrides.
+    if (kReleaseMode) {
+      _activeBaseUrl = null;
+      return;
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       final saved = prefs.getString('custom_base_url');
@@ -84,6 +90,7 @@ class ApiConfig {
 
   /// Sets and persists active base URL in SharedPreferences
   static Future<void> setActiveBaseUrl(String url) async {
+    if (kReleaseMode) return;
     final normalized = normalizeUrl(url);
     _activeBaseUrl = normalized;
     try {
@@ -111,6 +118,7 @@ class ApiConfig {
     
     // Deployed Production HTTPS Backend URL (always reachable on mobile & web)
     list.add(productionUrl);
+    if (kReleaseMode) return list;
 
     if (_activeBaseUrl != null && _activeBaseUrl!.trim().isNotEmpty) {
       list.add(_activeBaseUrl!.trim());

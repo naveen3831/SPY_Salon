@@ -42,6 +42,26 @@ const connectDB = async () => {
     const migrateAttendanceRecords = require('../utils/attendanceMigration');
     migrateAttendanceRecords();
 
+    // Drop legacy unique index on refreshtokens.token. Sessions now store only tokenHash,
+    // so `token` is null and a non-sparse unique index rejects every login after the first
+    // ("Duplicate entry for token").
+    (async () => {
+      try {
+        const col = conn.connection.db.collection('refreshtokens');
+        const indexes = await col.indexes();
+        for (const idx of indexes) {
+          if (idx.key && idx.key.token === 1 && idx.unique && !idx.sparse) {
+            await col.dropIndex(idx.name);
+            console.log(`[MongoDB Migration] Dropped legacy unique index ${idx.name} on refreshtokens`);
+          }
+        }
+      } catch (err) {
+        if (err.codeName !== 'NamespaceNotFound') {
+          console.error(`[MongoDB Migration] refreshtokens index check failed: ${err.message}`);
+        }
+      }
+    })();
+
     return conn;
   } catch (error) {
     console.error(`[FATAL DATABASE ERROR] MongoDB Atlas connection failed: ${error.message}`);
