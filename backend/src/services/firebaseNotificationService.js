@@ -4,6 +4,7 @@
  * Does NOT replace or alter existing DB/Socket.IO notifications.
  */
 
+const path = require('path');
 const admin = require('firebase-admin');
 const DeviceToken = require('../models/DeviceToken');
 
@@ -29,7 +30,10 @@ const initFirebase = () => {
 
     // 1. Check for Service Account File Path
     if (process.env.FIREBASE_SERVICE_ACCOUNT_PATH) {
-      const serviceAccount = require(process.env.FIREBASE_SERVICE_ACCOUNT_PATH);
+      const saPath = path.isAbsolute(process.env.FIREBASE_SERVICE_ACCOUNT_PATH)
+        ? process.env.FIREBASE_SERVICE_ACCOUNT_PATH
+        : path.resolve(process.cwd(), process.env.FIREBASE_SERVICE_ACCOUNT_PATH);
+      const serviceAccount = require(saPath);
       firebaseApp = admin.initializeApp({
         credential: getCert(serviceAccount)
       });
